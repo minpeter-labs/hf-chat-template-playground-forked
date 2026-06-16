@@ -144,6 +144,8 @@
 				chatTemplate = model.gguf.chat_template;
 			}
 
+			if (!chatTemplate) return;
+
 			const formattedTemplates: FormattedChatTemplate[] = (
 				typeof chatTemplate === 'string'
 					? [{ name: 'default', template: chatTemplate }]
@@ -222,10 +224,14 @@
 </script>
 
 <svelte:window
-	on:mousemove={onDragVertical}
-	on:mouseup={stopDragVertical}
-	on:mousemove={onDragHorizontal}
-	on:mouseup={stopDragHorizontal}
+	on:mousemove={(e) => {
+		onDragVertical(e);
+		onDragHorizontal(e);
+	}}
+	on:mouseup={() => {
+		stopDragVertical();
+		stopDragHorizontal();
+	}}
 />
 
 <div
